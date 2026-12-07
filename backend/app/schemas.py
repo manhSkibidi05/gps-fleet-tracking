@@ -109,3 +109,59 @@ class DriverOut(BaseModel):
     vehicle_id: int | None
     work_status: str
     last_seen: datetime | None
+
+
+OrderStatus = Literal["PENDING", "ASSIGNED", "ACCEPTED", "PICKED_UP", "DELIVERING", "COMPLETED", "CANCELLED"]
+
+
+class OrderCreate(BaseModel):
+    pickup_address: str | None = Field(default=None, max_length=255)
+    dropoff_address: str | None = Field(default=None, max_length=255)
+    pickup_lng: float = Field(ge=-180, le=180)
+    pickup_lat: float = Field(ge=-90, le=90)
+    dropoff_lng: float = Field(ge=-180, le=180)
+    dropoff_lat: float = Field(ge=-90, le=90)
+    customer_id: int | None = None      # chỉ Admin dùng để tạo đơn thay khách hàng
+
+
+class OrderUpdate(BaseModel):
+    pickup_address: str | None = Field(default=None, max_length=255)
+    dropoff_address: str | None = Field(default=None, max_length=255)
+    pickup_lng: float = Field(ge=-180, le=180)
+    pickup_lat: float = Field(ge=-90, le=90)
+    dropoff_lng: float = Field(ge=-180, le=180)
+    dropoff_lat: float = Field(ge=-90, le=90)
+
+
+class OrderOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    customer_id: int
+    driver_id: int | None
+    pickup_address: str | None
+    dropoff_address: str | None
+    pickup_lng: float
+    pickup_lat: float
+    dropoff_lng: float
+    dropoff_lat: float
+    distance_km: float | None
+    fee: float | None
+    status: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class FareConfigUpdate(BaseModel):
+    base_fee: float = Field(ge=0)
+    base_km: float = Field(ge=0, le=999)
+    per_km_fee: float = Field(ge=0)
+    is_active: bool
+
+
+class FareConfigOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    base_fee: float
+    base_km: float
+    per_km_fee: float
+    is_active: bool

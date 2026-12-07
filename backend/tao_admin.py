@@ -4,7 +4,7 @@ from app.core.database import SessionLocal
 from app.core.security import hash_password
 from app.models import User
 
-PHONE, PASSWORD = "0345446102", "1"
+PHONE, PASSWORD = "0345446102", "admin@123"
 
 with SessionLocal() as db:
     u = db.scalar(select(User).where(User.phone == PHONE))

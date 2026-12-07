@@ -41,7 +41,6 @@ class Driver(Base):
     last_seen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
-# ---------------------------------------------------------------- Tuần 6
 class FareConfig(Base):
     __tablename__ = "fare_configs"
 
