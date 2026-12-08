@@ -111,6 +111,7 @@ class DriverOut(BaseModel):
     last_seen: datetime | None
 
 
+# ---------------------------------------------------------------- Tuần 6
 OrderStatus = Literal["PENDING", "ASSIGNED", "ACCEPTED", "PICKED_UP", "DELIVERING", "COMPLETED", "CANCELLED"]
 
 
@@ -149,6 +150,8 @@ class OrderOut(BaseModel):
     status: str
     created_at: datetime
     updated_at: datetime
+    assigned_at: datetime | None = None
+    accepted_at: datetime | None = None
 
 
 class FareConfigUpdate(BaseModel):
@@ -165,3 +168,72 @@ class FareConfigOut(BaseModel):
     base_km: float
     per_km_fee: float
     is_active: bool
+
+
+# ---------------------------------------------------------------- Tuần 7
+class EstimateIn(BaseModel):
+    pickup_lng: float = Field(ge=-180, le=180)
+    pickup_lat: float = Field(ge=-90, le=90)
+    dropoff_lng: float = Field(ge=-180, le=180)
+    dropoff_lat: float = Field(ge=-90, le=90)
+
+
+class EstimateOut(BaseModel):
+    distance_km: float
+    duration_min: float
+    fee: float
+    source: str                     # "osrm" hoặc "fallback"
+
+
+class AssignIn(BaseModel):
+    driver_id: int
+
+
+class OrderStatusIn(BaseModel):
+    status: Literal["ACCEPTED", "PICKED_UP", "DELIVERING", "COMPLETED"]
+
+
+class DriverStatusIn(BaseModel):
+    work_status: Literal["ONLINE", "OFFLINE"]       # BUSY do hệ thống tự đặt khi gán đơn
+
+
+class NearbyDriverOut(BaseModel):
+    driver_id: int
+    full_name: str
+    plate_number: str | None
+    work_status: str
+    last_seen: datetime | None
+    lng: float
+    lat: float
+    distance_m: float
+
+
+class RouteOut(BaseModel):
+    order_id: int
+    source: str
+    distance_km: float
+    duration_min: float
+    geometry: dict | None
+
+
+class DriverTrack(BaseModel):
+    full_name: str
+    plate_number: str | None
+    work_status: str
+    last_seen: datetime | None
+    lng: float | None
+    lat: float | None
+
+
+class Eta(BaseModel):
+    target: str                      # "pickup" hoặc "dropoff"
+    distance_km: float
+    minutes: float
+    source: str
+
+
+class TrackingOut(BaseModel):
+    order_id: int
+    status: str
+    driver: DriverTrack | None
+    eta: Eta | None

@@ -41,6 +41,7 @@ class Driver(Base):
     last_seen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+# ---------------------------------------------------------------- Tuần 6
 class FareConfig(Base):
     __tablename__ = "fare_configs"
 
@@ -66,6 +67,8 @@ class Order(Base):
     status: Mapped[str] = mapped_column(String(12), default="PENDING")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    assigned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))   # Tuần 7: lúc Admin gán đơn
+    accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))   # Tuần 7: lúc tài xế nhận đơn
 
     # Tọa độ đọc ra dạng số (kinh độ, vĩ độ) để trả về cho người dùng
     pickup_lng = column_property(func.ST_X(pickup_point))
