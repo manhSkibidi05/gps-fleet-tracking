@@ -85,3 +85,32 @@ class OrderStatusHistory(Base):
     status: Mapped[str] = mapped_column(String(12))
     changed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+# ---------------------------------------------------------------- Tuần 8
+class GpsLog(Base):
+    __tablename__ = "gps_logs"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    driver_id: Mapped[int] = mapped_column(ForeignKey("drivers.user_id"))
+    order_id: Mapped[int | None] = mapped_column(ForeignKey("orders.id"))
+    location = mapped_column(Geometry("POINT", srid=4326), nullable=False)
+    speed_kmh: Mapped[float | None] = mapped_column(Numeric(5, 2, asdecimal=False))
+    heading: Mapped[float | None] = mapped_column(Numeric(5, 2, asdecimal=False))
+    # cột này không có giá trị mặc định ở CSDL nên đặt mặc định phía ứng dụng
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now())
+
+
+class Alert(Base):
+    __tablename__ = "alerts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    driver_id: Mapped[int] = mapped_column(ForeignKey("drivers.user_id"))
+    alert_type: Mapped[str] = mapped_column(String(20))
+    location = mapped_column(Geometry("POINT", srid=4326), nullable=True)
+    speed_kmh: Mapped[float | None] = mapped_column(Numeric(5, 2, asdecimal=False))
+    is_resolved: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    lng = column_property(func.ST_X(location))
+    lat = column_property(func.ST_Y(location))

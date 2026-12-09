@@ -17,6 +17,12 @@ class Settings(BaseSettings):
     # ---- Tìm tài xế: bỏ qua tài xế lâu không gửi tín hiệu (0 = tắt, bật ở Tuần 8 khi đã có GPS)
     driver_stale_minutes: int = 0
 
+    # ---- Tuần 8: GPS và cảnh báo
+    speed_limit_kmh: float = 50.0                          # vượt ngưỡng này thì sinh cảnh báo OVERSPEED
+    alert_cooldown_seconds: int = 60                       # không lặp cảnh báo cùng loại cho cùng tài xế trong khoảng này
+    stop_speed_kmh: float = 1.0                            # dưới tốc độ này coi là đang dừng
+    stop_min_seconds: int = 120                            # dừng từ ngần này giây trở lên mới tính là điểm dừng đỗ
+
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
 

@@ -237,3 +237,59 @@ class TrackingOut(BaseModel):
     status: str
     driver: DriverTrack | None
     eta: Eta | None
+
+
+# ---------------------------------------------------------------- Tuần 8
+AlertType = Literal["OVERSPEED", "OUT_OF_BOUNDARY"]
+
+
+class GpsIn(BaseModel):
+    lng: float = Field(ge=-180, le=180)
+    lat: float = Field(ge=-90, le=90)
+    speed_kmh: float = Field(default=0, ge=0, le=200)
+    heading: float = Field(default=0, ge=0, le=360)
+    sent_at: int | None = None          # mili giây (epoch) lúc tài xế gửi; dùng để đo độ trễ
+
+
+class AlertBrief(BaseModel):
+    id: int
+    alert_type: str
+
+
+class GpsResult(BaseModel):
+    id: int
+    order_id: int | None
+    recorded_at: datetime
+    alerts: list[AlertBrief]
+
+
+class AlertOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    driver_id: int
+    alert_type: str
+    lng: float | None
+    lat: float | None
+    speed_kmh: float | None
+    is_resolved: bool
+    created_at: datetime
+
+
+class StopOut(BaseModel):
+    start: datetime
+    end: datetime
+    duration_s: int
+    lng: float
+    lat: float
+
+
+class TripOut(BaseModel):
+    driver_id: int
+    time_from: datetime
+    time_to: datetime
+    num_points: int
+    distance_km: float
+    max_speed_kmh: float | None
+    avg_speed_kmh: float | None
+    stops: list[StopOut]
+    geometry: dict | None
